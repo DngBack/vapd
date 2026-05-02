@@ -1,0 +1,38 @@
+model_name: Qwen/Qwen2.5-1.5B-Instruct
+torch_dtype: bfloat16
+device_map: auto
+max_new_tokens: 128
+do_sample: false
+
+# Optional: HF datasets cache (directory must exist or be creatable by you).
+# datasets_cache_dir: ~/.cache/huggingface/vapd-datasets
+
+prompt_lookup:
+  max_ngram: 6
+  k_values: [2, 4, 8, 16]
+
+vapd_defaults:
+  alpha: 0.90
+  tau: 0.10
+  max_spec_tokens: 8
+  max_ngram: 6
+
+# Experiment matrix: all variants get their own output stem (results/<stem>.jsonl)
+vapd_variants:
+  - name: vapd_a090_t010
+    alpha: 0.90
+    tau: 0.10
+  - name: vapd_a090_t020
+    alpha: 0.90
+    tau: 0.20
+  - name: vapd_a095_t010
+    alpha: 0.95
+    tau: 0.10
+
+datasets:
+  cnn_dailymail:
+    num_samples: 100
+  humaneval:
+    num_samples: 164
+  gsm8k:
+    num_samples: 100

@@ -1,3 +1,7 @@
+# Phase 1 experiment outputs
+vapd_phase1/results/*.jsonl
+vapd_phase1/results/*.png
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

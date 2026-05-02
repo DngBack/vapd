@@ -1,0 +1,29 @@
+# CPU/smoke: small model for CI and quick sanity checks (not Phase 1 paper numbers).
+model_name: gpt2
+torch_dtype: float32
+device_map: null
+max_new_tokens: 32
+do_sample: false
+
+prompt_lookup:
+  max_ngram: 6
+  k_values: [2, 4, 8, 16]
+
+vapd_defaults:
+  alpha: 0.90
+  tau: 0.10
+  max_spec_tokens: 8
+  max_ngram: 6
+
+vapd_variants:
+  - name: vapd_a090_t010
+    alpha: 0.90
+    tau: 0.10
+
+datasets:
+  cnn_dailymail:
+    num_samples: 20
+  humaneval:
+    num_samples: 20
+  gsm8k:
+    num_samples: 20
